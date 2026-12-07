@@ -1,22 +1,90 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="utf-8">
+    <title>instaQR</title>
     <link rel="stylesheet" type="text/css" href="popup.css">
-    <title>QR Code Generator</title>
 </head>
 <body>
-    <div id="header">
-        <h2 id="title">instaQR</h2>
-        <a href="images/icon128.jpg" target="_blank" id="logoLink">
-            <img src="images/icon128.jpg" alt="Logo" id="logo">
-        </a>
-    </div>
-    <input type="text" id="qrInput" placeholder="enter text or url">
-    <button id="generateButton" class="status-button"></button>
-    <div id="qrCode"></div>
-    <button id="saveButton" style="display: none;">Save Image</button>
-    <button id="copyButton" class="status-button" style="display: none;"></button>
-    <script async src="qrcode.js"></script>
-    <script async src="popup.js"></script>
+    <header id="header">
+        <img src="images/icon128.png" alt="" id="logo">
+        <h1 id="title">insta<span>QR</span></h1>
+        <span class="spacer"></span>
+        <button id="historyToggle" class="icon-button" type="button" aria-label="history" title="history">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </button>
+        <button id="settingsToggle" class="icon-button" type="button" aria-label="settings" title="settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg>
+        </button>
+    </header>
+
+    <main id="mainView" class="view">
+        <input type="text" id="qrInput" placeholder="enter text or url" autocomplete="off" spellcheck="false">
+        <button id="generateButton" class="button primary" type="button">generate</button>
+        <div id="qrCode"></div>
+        <div id="actions" class="actions" hidden>
+            <button id="saveButton" class="button secondary" type="button">save image</button>
+            <button id="copyButton" class="button secondary" type="button">copy</button>
+        </div>
+    </main>
+
+    <section id="historyView" class="view" hidden>
+        <p class="section-label">recent</p>
+        <div id="historyList" class="history-list"></div>
+        <button id="clearHistoryLink" class="text-button" type="button">clear history</button>
+    </section>
+
+    <section id="settingsView" class="view" hidden>
+        <p class="section-label">settings</p>
+        <div class="panel">
+            <p class="panel-title">image</p>
+            <div class="field">
+                <p class="field-label">corners</p>
+                <div class="segmented" role="group" aria-label="image corners">
+                    <button type="button" id="cornersRounded" data-corners="rounded"><i class="swatch round"></i>rounded</button>
+                    <button type="button" id="cornersSharp" data-corners="sharp"><i class="swatch"></i>sharp</button>
+                </div>
+            </div>
+            <div class="field">
+                <p class="field-label">size in pixels</p>
+                <div class="segmented" role="group" aria-label="image size">
+                    <button type="button" data-size="256">256</button>
+                    <button type="button" data-size="512">512</button>
+                    <button type="button" data-size="1024">1024</button>
+                    <button type="button" data-size="2048">2048</button>
+                </div>
+            </div>
+        </div>
+        <div class="panel">
+            <div class="panel-head">
+                <p class="panel-title">colors</p>
+                <button id="resetColors" class="text-button small" type="button">reset</button>
+            </div>
+            <div class="color-row">
+                <span class="field-label">code</span>
+                <i id="fgChip" class="chip"></i>
+                <input id="fgHex" class="hex" type="text" maxlength="7" spellcheck="false" aria-label="code color hex">
+            </div>
+            <div class="color-row" id="bgRow">
+                <span class="field-label">background</span>
+                <i id="bgChip" class="chip"></i>
+                <input id="bgHex" class="hex" type="text" maxlength="7" spellcheck="false" aria-label="background color hex">
+            </div>
+            <button id="transparentToggle" class="switch-row" type="button" role="switch" aria-checked="false">
+                <span>transparent background</span><i class="switch"></i>
+            </button>
+            <p id="colorNote" class="panel-note warn" hidden></p>
+        </div>
+        <div class="panel row-panel">
+            <div>
+                <p class="panel-title">history</p>
+                <p class="panel-note">stored only in this browser</p>
+            </div>
+            <button id="clearHistoryButton" class="button secondary compact" type="button">clear</button>
+        </div>
+    </section>
+
+    <script defer src="qrcode.js"></script>
+    <script defer src="popup.js"></script>
 </body>
 </html>
