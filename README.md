@@ -10,6 +10,14 @@ Following up, you will see a QR Code Icon pop up on the top right of the browser
 
 ## Updates
 
+12.7.26
+- brand new look: new logo, icons and a soft gradient design
+- opens with a qr code for the tab you're on
+- history of your recent codes
+- settings for image size, corners and colors (hex codes, or transparent)
+- larger, sharper saved and copied images
+- 1,600+ installs, 230 active users
+
 9.23.25
 - 125+ installs
 
